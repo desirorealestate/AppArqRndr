@@ -15,18 +15,18 @@ REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 # ------------------------------------------------------------------ edit decision list (master frames, end excluded)
 # kind: hlg = iPhone HLG BT.2020 kept untouched; sdr = Rec.709 drone footage converted to HLG; hlgb = HLG b-roll
 EDL = [
-    dict(f0=0,   f1=114,  src="A1.mov", ss=1.033333, kind="hlg", person=True),
-    dict(f0=114, f1=280,  src="A2.mov", ss=1.733333, kind="hlg", person=True),
-    dict(f0=280, f1=425,  src="A3.mov", ss=1.433333, kind="hlg", person=True),
-    dict(f0=425, f1=577,  src="A4.mov", ss=1.500000, kind="hlg", person=True),
+    dict(f0=0,   f1=114,  src="A1.mov", ss=1.033333, kind="hlg", person=True, zoom=(1.10, 1.17)),
+    dict(f0=114, f1=280,  src="A2.mov", ss=1.733333, kind="hlg", person=True, zoom=(1.10, 1.17)),
+    dict(f0=280, f1=425,  src="A3.mov", ss=1.433333, kind="hlg", person=True, zoom=(1.10, 1.17)),
+    dict(f0=425, f1=577,  src="A4.mov", ss=1.500000, kind="hlg", person=True, zoom=(1.04, 1.07)),
     dict(f0=577, f1=639,  src="B3.mp4", ss=345.0, kind="sdr", vf="crop=ih*9/16:ih", expo=0.50, lift=True),
     dict(f0=639, f1=711,  src="B1.mp4", ss=4.10,  kind="sdr", vf="null", expo=0.46),
     dict(f0=711, f1=749,  src="B5.mp4", ss=5.0,   kind="sdr", vf="null", expo=0.46),
-    dict(f0=749, f1=806,  src="B2.mp4", ss=4.80,  kind="sdr", vf="crop=ih*9/16:ih", expo=0.46),
+    dict(f0=749, f1=806,  src="B2.mp4", ss=0.50,  kind="sdr", vf="crop=ih*9/16:ih:0:0", expo=0.46),
     dict(f0=806, f1=842,  src="B6.mp4", ss=20.5,  kind="sdr", vf="crop=ih*9/16:ih", expo=0.48, lift=True),
     dict(f0=842, f1=877,  src="B2.mp4", ss=26.50, kind="sdr", vf="transpose=1", expo=0.46),
     dict(f0=877, f1=901,  src="B8.mov", ss=3.0,   kind="hlgb"),
-    dict(f0=901, f1=1190, src="A5.mov", ss=0.500000, kind="hlg", person=True),
+    dict(f0=901, f1=1190, src="A5.mov", ss=0.500000, kind="hlg", person=True, zoom=(1.10, 1.18)),
 ]
 
 def t2f(t): return int(round(t * FPS))
@@ -37,27 +37,27 @@ def t2f(t): return int(round(t * FPS))
 FS = 58   # front text size
 EV = [
     # A1
-    dict(t0=0.45, t1=1.04, layer="front", lines=[("Antes de", FS, REG, 0)]),
-    dict(t0=1.06, t1=2.15, layer="back", lines=[("INVERTIR EN UN", 104, BOLD, 0), ("TERRENO", 168, BOLD, 4)]),
-    dict(t0=2.28, t1=3.70, layer="front", lines=[("Revisa estas", FS, REG, 0), ("TRES COSAS", 96, BOLD, t2f(3.02 - 2.28))]),
+    dict(t0=0.40, t1=0.78, layer="front", lines=[("Antes de", FS, REG, 0)]),
+    dict(t0=0.80, t1=2.40, layer="back", lines=[("INVERTIR EN UN", 104, BOLD, 0), ("TERRENO", 168, BOLD, 4)]),
+    dict(t0=2.42, t1=3.70, layer="front", lines=[("Revisa estas", FS, REG, 0), ("TRES COSAS", 96, BOLD, t2f(3.02 - 2.42))]),
     # A2
     dict(t0=3.96, t1=4.66, layer="front", lines=[("Primero", 60, BOLD, 0)]),
-    dict(t0=4.70, t1=5.40, layer="back", lines=[("YA EXISTE", 160, BOLD, 0)]),
+    dict(t0=4.70, t1=5.80, layer="back", lines=[("YA EXISTE", 160, BOLD, 0)]),
     dict(t0=5.42, t1=5.94, layer="front", lines=[("el desarrollo", FS, REG, 0)]),
     dict(t0=5.96, t1=6.42, layer="front", lines=[("y cuenta con", FS, REG, 0)]),
     dict(t0=6.44, t1=7.50, layer="front", lines=[("avance de obras", FS, REG, 0)]),
     dict(t0=7.54, t1=8.03, layer="front", lines=[("¿hoy está", FS, REG, 0)]),
-    dict(t0=8.05, t1=9.27, layer="back", lines=[("LISTO PARA", 112, BOLD, 0), ("CONSTRUIR", 160, BOLD, 4)]),
+    dict(t0=8.00, t1=9.333, layer="back", lines=[("LISTO PARA", 112, BOLD, 0), ("CONSTRUIR", 160, BOLD, 4)]),
     # A3
     dict(t0=9.67, t1=10.25, layer="front", lines=[("Segundo", 60, BOLD, 0)]),
-    dict(t0=10.27, t1=11.35, layer="front", lines=[("la dimensión de los", FS, REG, 0)]),
-    dict(t0=11.37, t1=12.55, layer="back", lines=[("TERRENOS", 168, BOLD, 0)]),
+    dict(t0=10.27, t1=12.28, layer="front", lines=[("la dimensión de los terrenos", FS, REG, 0)]),
+    dict(t0=11.37, t1=13.00, layer="back", lines=[("TERRENOS", 160, BOLD, 0), ("GRANDES", 150, BOLD, 5)]),
     dict(t0=12.30, t1=14.10, layer="front", lines=[("¿Qué puedes", 58, BOLD, 0), ("desarrollar en él?", FS, REG, t2f(12.85 - 12.30))]),
     # A4
     dict(t0=14.49, t1=15.03, layer="front", lines=[("Tercero", 60, BOLD, 0)]),
     dict(t0=15.05, t1=15.83, layer="front", lines=[("¿qué podrás disfrutar", FS, REG, 0)]),
     dict(t0=15.85, t1=16.62, layer="front", lines=[("o qué", FS, REG, 0)]),
-    dict(t0=16.65, t1=18.30, layer="back", lines=[("BENEFICIOS", 160, BOLD, 0)]),
+    dict(t0=16.65, t1=19.233, layer="back", lines=[("BENEFICIOS", 150, BOLD, 0), ("PROPIETARIOS", 140, BOLD, 6)]),
     dict(t0=17.21, t1=17.76, layer="front", lines=[("tendrás", FS, REG, 0)]),
     dict(t0=17.79, t1=18.33, layer="front", lines=[("cuando", FS, REG, 0)]),
     dict(t0=18.35, t1=19.20, layer="front", lines=[("seas propietario?", 58, BOLD, 0)]),
@@ -80,7 +80,7 @@ EV = [
     # A5
     dict(t0=30.38, t1=31.33, layer="front", lines=[("Completa el formulario", 58, BOLD, 0)]),
     dict(t0=31.35, t1=32.15, layer="front", lines=[("para que inviertas", FS, REG, 0)]),
-    dict(t0=32.17, t1=33.95, layer="back", lines=[("DESDE UN", 104, BOLD, 0), ("MILLÓN", 170, BOLD, 8), ("DE PESOS", 104, BOLD, 17)]),
+    dict(t0=32.17, t1=34.35, layer="back", lines=[("DESDE UN", 104, BOLD, 0), ("MILLÓN", 170, BOLD, 8), ("DE PESOS", 104, BOLD, 17)]),
     dict(t0=33.18, t1=33.95, layer="front", lines=[("DE ENGANCHE", 74, BOLD, 0)]),
     dict(t0=34.01, t1=34.48, layer="front", lines=[("Y el resto", FS, REG, 0)]),
     dict(t0=34.50, t1=35.53, layer="front", lines=[("te lo financiamos", FS, REG, 0)]),
@@ -121,7 +121,7 @@ def draw_event(canvas, e, f, anchor_y):
     lines = e["lines"]
     imgs = [line_img(t, px, fn) for t, px, fn, _ in lines]
     gap = 0.02
-    heights = [im[3] * (0.92 if px >= 90 else 1.05) for im, (_, px, _, _) in zip(imgs, lines)]
+    heights = [im[3] * (0.97 if px >= 90 else 1.05) for im, (_, px, _, _) in zip(imgs, lines)]
     total = sum(heights)
     y = anchor_y - total / 2
     for (a, sh, px, lh), (txt, px0, fn, dly), hgt in zip(imgs, lines, heights):
@@ -190,7 +190,7 @@ def grade(x, p, sat=1.13):
 
 # ------------------------------------------------------------------ segmentation (person matte)
 seg = vision.ImageSegmenter.create_from_options(vision.ImageSegmenterOptions(
-    base_options=BaseOptions(model_asset_path=S + "/models/multiclass.tflite"), output_confidence_masks=True))
+    base_options=BaseOptions(model_asset_path=S + "/models/multiclass.tflite"), output_confidence_masks=True, output_category_mask=True))
 
 def run_seg(img8):
     r = seg.segment(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(img8)))
@@ -218,22 +218,73 @@ def matte(img8):
     return m, y0
 
 # ------------------------------------------------------------------ decoding
+UP = 1.2
 def reader(e):
     n = e["f1"] - e["f0"]
     src = f"{SRC}/{e['src']}"
+    ow, oh = (int(W * UP), int(H * UP)) if e.get("person") else (W, H)
     if e["kind"] in ("hlg", "hlgb"):
-        vf = "scale=1080:1920:flags=lanczos:in_color_matrix=bt2020:in_range=tv,fps=30,format=rgb48le"
+        vf = f"scale={ow}:{oh}:flags=lanczos:in_color_matrix=bt2020:in_range=tv,fps=30,format=rgb48le"
     else:
         vf = f"{e['vf']},scale=1080:1920:flags=lanczos:in_color_matrix=bt709:in_range=tv,fps=30,format=rgb48le"
     cmd = ["ffmpeg", "-v", "error", "-ss", f"{e['ss']:.6f}", "-i", src, "-an", "-vf", vf, "-frames:v", str(n),
            "-f", "rawvideo", "-pix_fmt", "rgb48le", "-"]
     p = subprocess.Popen(cmd, stdout=subprocess.PIPE, bufsize=W * H * 6 * 2)
     for k in range(n):
-        buf = p.stdout.read(W * H * 6)
-        if len(buf) < W * H * 6:
+        buf = p.stdout.read(ow * oh * 6)
+        if len(buf) < ow * oh * 6:
             raise RuntimeError(f"short read {e['src']} frame {k}/{n}")
-        yield np.frombuffer(buf, np.uint16).reshape(H, W, 3).astype(np.float32) / 65535.0
+        yield np.frombuffer(buf, np.uint16).reshape(oh, ow, 3).astype(np.float32) / 65535.0
     p.stdout.close(); p.wait()
+
+# ------------------------------------------------------------------ head & shoulder tracking
+def gsmooth(v, sig):
+    r = int(3 * sig); k = np.exp(-0.5 * (np.arange(-r, r + 1) / sig) ** 2); k /= k.sum()
+    vp = np.pad(v, r, mode="edge"); return np.convolve(vp, k, "valid")
+
+def track(e):
+    """Per-frame reference point = blend of head centroid (hair+face) and shoulder line (top of torso)."""
+    n = e["f1"] - e["f0"]; w2, h2 = 540, 960
+    cmd = ["ffmpeg", "-v", "error", "-ss", f"{e['ss']:.6f}", "-i", f"{SRC}/{e['src']}", "-an", "-vf",
+           f"scale={w2}:{h2},fps=30,format=rgb24", "-frames:v", str(n), "-f", "rawvideo", "-"]
+    raw = subprocess.run(cmd, capture_output=True).stdout
+    pts = []
+    for k in range(n):
+        im = np.frombuffer(raw[k * w2 * h2 * 3:(k + 1) * w2 * h2 * 3], np.uint8).reshape(h2, w2, 3)
+        pad = np.zeros((h2, h2, 3), np.uint8); o = (h2 - w2) // 2; pad[:, o:o + w2] = im
+        r = seg.segment(mp.Image(image_format=mp.ImageFormat.SRGB, data=pad))
+        cat = np.squeeze(r.category_mask.numpy_view())[:, o:o + w2]
+        hy, hx = np.where((cat == 1) | (cat == 3))
+        py, px = np.where(cat > 0)
+        if len(py) < 30: pts.append(pts[-1] if pts else (W / 2, 0.4 * H)); continue
+        if len(hy) < 15: hx, hy = px[py < py.min() + 0.12 * (py.max() - py.min())], py[py < py.min() + 0.12 * (py.max() - py.min())]
+        head = np.array([hx.mean(), hy.mean()])
+        top = hy.max(); band = (py > top) & (py < top + 0.12 * (py.max() - py.min()))
+        sh = np.array([px[band].mean(), py[band].mean()]) if band.sum() > 20 else head + [0, 40]
+        ref = 0.6 * head + 0.4 * sh
+        pts.append((ref[0] * W / w2, ref[1] * H / h2))
+    pts = np.array(pts, np.float64)
+    return gsmooth(pts[:, 0], 4.0), gsmooth(pts[:, 1], 4.0)
+
+def follow_params(e, tx, ty):
+    """scale ramp (slow push) + recentring toward head/shoulders, clamped so the frame stays covered."""
+    n = len(tx); z0, z1 = e["zoom"]
+    kx, ky = (0.55, 0.45) if z1 > 1.1 else (0.3, 0.2)
+    out = []
+    for k in range(n):
+        u = k / max(n - 1, 1); s = z0 + (z1 - z0) * (u * u * (3 - 2 * u))
+        dx = (1 - kx) * (s * (tx[k] - W / 2) + W / 2) + kx * (W / 2)
+        dy = (1 - ky) * (s * (ty[k] - H / 2) + H / 2) + ky * (0.40 * H)
+        out.append([s, dx - s * tx[k], dy - s * ty[k]])
+    out = np.array(out)
+    out[:, 1] = gsmooth(out[:, 1], 3.0); out[:, 2] = gsmooth(out[:, 2], 3.0)
+    out[:, 1] = np.clip(out[:, 1], W - W * out[:, 0], 0); out[:, 2] = np.clip(out[:, 2], H - H * out[:, 0], 0)
+    return out
+
+def apply_follow(img, prm):
+    s, t1, t2 = prm; a = s / UP
+    M = np.float32([[a, 0, t1], [0, a, t2]])
+    return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
 
 # ------------------------------------------------------------------ whip pan (A1 -> A2 drag)
 WHIP = {111: (-70, 18), 112: (-200, 50), 113: (-420, 110), 114: (420, 110), 115: (190, 50), 116: (60, 16)}
@@ -262,10 +313,16 @@ for e in EDL:
     if ONLY is not None and not any(e["f0"] <= f < e["f1"] for f in ONLY):
         continue
     gp = None
+    fol = None
+    if e.get("person"):
+        tx, ty = track(e); fol = follow_params(e, tx, ty)
+        log.append((e["src"], "track", round(float(np.ptp(tx)), 1), round(float(np.ptp(ty)), 1)))
     for k, img in enumerate(reader(e)):
         f = e["f0"] + k
         if ONLY is not None and f not in ONLY:
             continue
+        if fol is not None:
+            img = np.clip(apply_follow(img, fol[k]), 0, 1)
         if e["kind"] == "sdr":
             if gp is None: gp = grade_params(img, e["expo"])
             img = sdr_to_hlg(grade(img, gp, sat=1.14 if e.get("lift") else 1.13))
@@ -282,7 +339,7 @@ for e in EDL:
                 key = id(ev)
                 if key not in anchors:
                     yt = ytop if ytop is not None else 800
-                    hs = [line_img(t, px, fn)[3] * (0.92 if px >= 90 else 1.05) for t, px, fn, _ in ev["lines"]]
+                    hs = [line_img(t, px, fn)[3] * (0.97 if px >= 90 else 1.05) for t, px, fn, _ in ev["lines"]]
                     total = sum(hs)
                     # block bottom sits ~45 % into the last line's height below the head top:
                     # head/hair occlude the lower part of the letters, the key word stays legible

@@ -225,6 +225,16 @@ def whoosh(peak_t, pre=0.45, post=0.25, f0=250, f1=3200, pan0=-0.7, pan1=0.7, ga
 fx = (whoosh(114 / 30, 0.35, 0.22, 400, 4200, 0.7, -0.7, 0.8)        # whip pan A1 -> A2 (leftward move)
       + whoosh(577 / 30, 0.55, 0.35, 180, 2600, -0.4, 0.4, 0.9)      # lift into aerial insert
       + whoosh(901 / 30, 0.45, 0.30, 220, 3000, 0.4, -0.4, 0.8))     # back to Giovanni
+# cuts between Giovanni clips
+for tc, d in ((280 / 30, 1), (425 / 30, -1)):
+    fx += whoosh(tc, 0.30, 0.20, 350, 3800, 0.6 * d, -0.6 * d, 0.6)
+# aerial cuts: short, alternating direction, lighter
+for i, fc in enumerate((639, 711, 749, 806, 842, 877)):
+    d = 1 if i % 2 else -1
+    fx += whoosh(fc / 30, 0.22, 0.16, 500, 5000, 0.5 * d, -0.5 * d, 0.42)
+# airy swish under big headline entrances (peak slightly before the word)
+for tt in (0.80, 4.70, 8.00, 11.37, 16.65, 32.17):
+    fx += whoosh(tt + 0.05, 0.25, 0.25, 900, 6000, -0.2, 0.2, 0.25)
 
 # ---------------------------------------------------------------- loudness staging
 import pyloudnorm as pyln
@@ -235,7 +245,7 @@ voice_st = np.stack([voice, voice], 1)
 voice_st = norm(voice_st, -14.2)
 music = norm(music, -22.8)
 sea = norm(sea, -34.8)
-fx = norm(fx, -27.0)
+fx = norm(fx, -24.5)
 for name, x in (("01_voz_procesada", voice_st), ("02_musica_afro_house_122bpm", music),
                 ("03_ambiente_mar", sea), ("04_whooshes", fx)):
     sf.write(f"{W}/{name}.wav", x.astype(np.float32), SR, subtype="FLOAT")
